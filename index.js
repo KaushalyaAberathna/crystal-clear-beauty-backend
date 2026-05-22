@@ -1,0 +1,29 @@
+import express from "express";
+import bodyParser from "body-parser";
+import mongoose from "mongoose";
+import userRouter from "./routes/userRouter.js";
+import productRouter from "./routes/productRouter.js";
+import verifyJWT from "./middleware/auth.js";
+
+const app = express();
+
+mongoose.connect("mongodb+srv://admin:456@cluster0.xvgp68p.mongodb.net/?appName=Cluster0").then(()=>{
+    console.log("Connected to MongoDB");
+}).catch(()=>{
+    console.log("Failed to connect to MongoDB");
+})
+
+//mongodb+srv://admin:456@cluster0.xvgp68p.mongodb.net/?appName=Cluster0
+
+app.use(bodyParser.json());
+app.use(verifyJWT);
+
+
+
+app.use("/api/user",userRouter) 
+app.use("/api/product",productRouter)    
+
+
+app.listen(5000,()=>{
+    console.log("Server is running on port 5000");
+})

@@ -1,5 +1,5 @@
 import Product from "../models/product.js";
-export function createProduct(req,res){
+export async function createProduct(req,res){
     if(req.user==null){
         res.status(403).json({
             message:"You need to login first"
@@ -13,21 +13,17 @@ export function createProduct(req,res){
         return;
     }
     const product = new Product(req.body);
-    product.save().then(
-        ()=>{
-            res.json({
-                message:"Product saved successfully"
-            })
-        }
-    ).catch(
-        (err)=>{
-            console.log(err);
-            res.status(500).json({
-                message:"Product not saved",
-                error:err
-            })
-        }
-    )
+    try{
+        await product.save()
+        res.json({
+            message : "Product created successfully"
+        })
+       }catch(err){
+        res.status(500).json({
+            message : "Product not saved"
+        })
+        
+       }
 }
 
 export function getProducts(req,res){

@@ -5,10 +5,12 @@ import userRouter from "./routes/userRouter.js";
 import productRouter from "./routes/productRouter.js";
 import orderRouter from "./routes/orderRouter.js";
 import verifyJWT from "./middleware/auth.js";
+import dotenv from "dotenv";
+dotenv.config()
 
 const app = express();
 
-mongoose.connect("mongodb+srv://admin:456@cluster0.xvgp68p.mongodb.net/?appName=Cluster0").then(()=>{
+mongoose.connect(process.env.MONGO_URL).then(()=>{
     console.log("Connected to MongoDB");
 }).catch(()=>{
     console.log("Failed to connect to MongoDB");

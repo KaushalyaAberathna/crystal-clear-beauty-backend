@@ -67,7 +67,8 @@ export function loginUser(req,res){
                 const token = jwt.sign(userData,process.env.JWT_KEY)
                 res.json({
                     message:"Login Success",
-                    token:token
+                    token:token,
+                    user:userData
                 })
             }else{
                 res.status(401).json({
